@@ -56,5 +56,38 @@ SELECT DISTINCT  genre FROM morceaux;
 
     -- voir les 10 derniers morceaux ajoutés.
      SELECT * FROM morceaux ORDER BY id_morceaux DESC LIMIT 10; 
-    --  Niveau 4 — Calculer
+ --  Niveau 4 — Calculer
+    --  pour connaître le nombre total de morceaux.
+    SELECT COUNT(*) FROM morceaux; 
+
+     --  pour connaître la durée moyenne, en secondes puis en minutes arrondies.
+     SELECT AVG(duree),AVG(duree)/60 FROM morceaux;
+
+     --  connaître la durée du morceau le plus long et du plus court.
+     SELECT MAX(duree) AS max, MIN (duree) AS min FROM morceaux;
+     --   connaître le total des écoutes de la plateforme.
+     SELECT SUM(nombre_ecoutes) FROM morceaux;
+
+     --  connaître la durée totale du catalogue en minutes.
+     SELECT SUM(nombre_ecoutes)/ 60 FROM morceaux;
+     --  savoir combien de morceaux contient la playlist n°1.
+     SELECT COUNT(*) FROM morceaux WHERE playlist_id =1;
+
+-- Niveau 5 — Regrouper :
+
+   --  pour connaître le nombre de morceaux par genre.
+SELECT COUNT(*) , genre FROM morceaux GROUP BY genre 
+
+   -- pour connaître les écoutes par artiste, du plus au moins écouté.
+SELECT artiste , sum(nombre_ecoutes) AS total FROM morceaux GROUP BY artiste ORDER BY total DESC ;
+   -- pour voir les genres qui ont au moins 3 morceaux.
+   SELECT genre , COUNT(*) as genretab FROM morceaux GROUP BY genre having COUNT(*)>= 3
+
+   -- pour connaître le nombre de morceaux de chaque playlist.
+   SELECT playlist_id , COUNT(*) as nbr_playlist FROM morceaux GROUP BY playlist_id 
+
+   -- pour voir les playlists d'au moins 5 morceaux.
+   SELECT playlist_id , COUNT(*) as nbr_playlist FROM morceaux GROUP BY playlist_id having COUNT(*)>=5;
+
+
 
