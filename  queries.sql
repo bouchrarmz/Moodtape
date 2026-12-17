@@ -88,6 +88,20 @@ SELECT artiste , sum(nombre_ecoutes) AS total FROM morceaux GROUP BY artiste ORD
 
    -- pour voir les playlists d'au moins 5 morceaux.
    SELECT playlist_id , COUNT(*) as nbr_playlist FROM morceaux GROUP BY playlist_id having COUNT(*)>=5;
+-- Bonus— bonus_jointures.sql
+
+    --  POUR voir les morceaux avec le nom et le mood de leur playlist.
+    SELECT morceaux.titre , playlists.nom_playlists  , playlists.mood FROM morceaux inner join playlists on morceaux.playlist_id=playlists.id_playlists;
+
+   --  pour connaître la durée totale de chaque playlist, avec son nom.
+   SELECT sum(morceaux.duree) as totalduree,playlists.nom_playlists FROM morceaux inner join playlists ON  morceaux.playlist_id=playlists.id_playlists GROUP BY nom_playlists ; 
+   --  pour voir les playlists vides.
+   SELECT playlists.* from playlists left  join morceaux on  morceaux.playlist_id=playlists.id_playlists WHERE   morceaux.playlist_id is null 
+
+   --  pour connaître le nombre de morceaux par mood.
+select playlists.mood  , COUNT(*) as nbr_  morceaux FROM morceaux left join playlists on  morceaux.playlist_id=playlists.id_playlists WHERE morceaux.playlist_id is  not null  GROUP BY playlists.mood 
+
+    En tant que développeur·se, je propose un second ERD où un morceau peut être dans plusieurs playlists, expliqué dans le README.
 
 
 
